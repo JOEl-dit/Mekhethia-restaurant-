@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mekhethia Restaurant</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4a90e2, #50e3c2);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  /* Scrolling restaurant name */
+  .scrolling-name {
+    background-color: rgba(0,0,0,0.4);
+    font-size: 2.5rem;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 15px 0;
+  }
+  .scrolling-name span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollLeft 15s linear infinite;
+  }
+  @keyframes scrollLeft {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  section.menu {
+    background-color: rgba(0,0,0,0.2);
+    margin: 30px auto;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  section.menu h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 8px;
+  }
+  ul.food-list {
+    list-style: none;
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  ul.food-list li {
+    margin: 10px 0;
+    padding: 8px;
+    background: rgba(255 255 255 / 0.15);
+    border-radius: 6px;
+    transition: background 0.3s ease;
+  }
+  ul.food-list li:hover {
+    background: rgba(255 255 255 / 0.35);
+  }
+  section.delivery {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #ffd700cc;
+    color: #333;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ffd700aa;
+  }
+  section.contact {
+    text-align: center;
+    margin: 40px auto;
+    max-width: 600px;
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+  }
+  section.contact p {
+    margin: 10px 0;
+  }
+  footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.3);
+    color: #ccc;
+  }
+
+  /* Booking button */
+  #booking-btn {
+    display: block;
+    width: 200px;
+    margin: 30px auto 10px;
+    padding: 15px;
+    background: #ff4500;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px #ff4500aa;
+    transition: background 0.3s ease;
+  }
+  #booking-btn:hover {
+    background: #e03e00;
+  }
+
+  /* Booking form styles */
+  #booking-form {
+    display: none;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+  }
+  #booking-form label {
+    display: block;
+    margin: 12px 0 5px;
+  }
+  #booking-form input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+  }
+  #booking-form button {
+    margin-top: 20px;
+    background: #28a745;
+    color: white;
+    font-size: 1.2rem;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 4px 8px #28a745aa;
+    transition: background 0.3s ease;
+  }
+  #booking-form button:hover {
+    background: #218838;
+  }
+</style>
+</head>
+<body>
+
+<div class="scrolling-name"><span>Mekhethia Restaurant</span></div>
+
+<section class="menu">
+  <h2>Our Menu</h2>
+  <ul class="food-list">
+    <li>Italian Cuisine</li>
+    <li>Hindu Cuisine</li>
+    <li>Chinese Cuisine</li>
+    <li>All kinds of delicious food</li>
+  </ul>
+</section>
+
+<section class="delivery">
+  🚚 Free Delivery on all orders!
+</section>
+
+<button id="booking-btn">Book Your Table Now</button>
+
+<form id="booking-form">
+  <label for="name">Your Name:</label>
+  <input type="text" id="name" name="name" required />
+
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" name="phone" required />
+
+  <label for="email">Email Address:</label>
+  <input type="email" id="email" name="email" required />
+
+  <label for="date">Visit Date:</label>
+  <input type="date" id="date" name="date" required />
+
+  <button type="submit">Submit Booking</button>
+</form>
+
+<section class="contact">
+  <p><strong>Location:</strong> Masaka</p>
+  <p><strong>Phone / WhatsApp:</strong> 0795460786</p>
+  <p><strong>Email:</strong> mekhethia@example.com</p>
+</section>
+
+<footer>
+  &copy; 2025 Mekhethia Restaurant
+</footer>
+
+<script>
+  const bookingBtn = document.getElementById('booking-btn');
+  const bookingForm = document.getElementById('booking-form');
+
+  bookingBtn.addEventListener('click', () => {
+    if (bookingForm.style.display === 'block') {
+      bookingForm.style.display = 'none';
+      bookingBtn.textContent = 'Book Your Table Now';
+    } else {
+      bookingForm.style.display = 'block';
+      bookingBtn.textContent = 'Close Booking Form';
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for your booking request, ' + bookingForm.name.value + '! We will contact you soon.');
+    bookingForm.reset();
+    bookingForm.style.display = 'none';
+    bookingBtn.textContent = 'Book Your Table Now';
+  });
+</script>
+
+</body>
+</html>
